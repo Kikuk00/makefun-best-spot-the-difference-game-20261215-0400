@@ -1,4 +1,4 @@
-/* Twin Postcards — warm paper postcard aesthetic, fits 1280x800 without scrolling. */
+/* Second Look — warm paper postcard aesthetic, fits 1280x800 without scrolling. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -57,8 +57,8 @@ body {
 canvas#panelLeft, canvas#panelRight { display: block; width: 604px; height: 503px; border-radius: 14px; cursor: crosshair; }
 
 #controls { display: flex; align-items: center; gap: 16px; margin-top: 9px; padding: 0 4px; }
-#pips { display: flex; gap: 5px; flex: none; }
-.pip { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid #8a5a3b; background: #fffaf0; }
+#pips { display: flex; gap: 4px; flex: none; }
+.pip { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid #8a5a3b; background: #fffaf0; }
 .pip.found { background: #2a9d8f; border-color: #14532d; box-shadow: inset 0 0 0 3px #b7f0d8; }
 .buttons { display: flex; gap: 8px; flex: none; }
 button {
@@ -80,20 +80,21 @@ kbd { background: #8a5a3b; color: #fff; border-radius: 5px; padding: 0 6px; font
   background: linear-gradient(180deg, #fffaf0, #fbeed3); border: 3px solid #8a5a3b; border-radius: 22px;
   box-shadow: 0 18px 50px rgba(43, 28, 18, 0.45); padding: 20px 26px; text-align: center;
 }
-.menu-card { width: 1190px; max-height: 772px; }
-.menu-card h1 { font-size: 44px; font-weight: 900; color: #7a3b2e; }
+.menu-card { width: 1210px; max-height: 778px; padding: 14px 22px; }
+.menu-card h1 { font-size: 36px; font-weight: 900; color: #7a3b2e; }
 .menu-spec { font-size: 18px; font-weight: 900; color: #b3541e; margin: 3px 0 5px; }
-.menu-how { font-size: 16px; color: #5a4632; max-width: 880px; margin: 0 auto 13px; }
-#sceneGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+.menu-how { font-size: 15px; color: #5a4632; max-width: 920px; margin: 0 auto 10px; }
+#sceneGrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .scene-card {
+  min-width: 0; overflow: hidden;
   text-align: left; padding: 7px; border-radius: 15px; background: #fffdf6;
   display: flex; flex-direction: column; gap: 3px;
 }
-.scene-card canvas { width: 100%; height: 104px; border-radius: 9px; display: block; }
-.scene-card .card-name { font-size: 17.5px; font-weight: 900; color: #3d2c1c; }
-.scene-card .card-meta { font-size: 14px; font-weight: 700; color: #96765a; display: flex; justify-content: space-between; }
+.scene-card canvas { width: 100%; height: 76px; border-radius: 9px; display: block; }
+.scene-card .card-name { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 900; color: #3d2c1c; }
+.scene-card .card-meta { font-size: 11.5px; font-weight: 700; color: #96765a; display: flex; justify-content: space-between; }
 .scene-card .card-stars { color: #e8a100; letter-spacing: 2px; }
-.menu-foot { display: flex; justify-content: space-between; margin-top: 13px; font-size: 15.5px; font-weight: 800; color: #6b543e; }
+.menu-foot { display: flex; justify-content: space-between; margin-top: 10px; font-size: 15.5px; font-weight: 800; color: #6b543e; }
 
 .overlay-card { width: 560px; }
 .overlay-card h2 { font-size: 38px; font-weight: 900; color: #7a3b2e; }
@@ -106,3 +107,7 @@ kbd { background: #8a5a3b; color: #fff; border-radius: 5px; padding: 0 6px; font
 .overlay-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
 .overlay-buttons .primary { background: linear-gradient(180deg, #57cc99, #2a9d8f); color: #fff; border-color: #14532d; box-shadow: 0 3px 0 #14532d; font-size: 18px; padding: 11px 22px; }
 .help-list { text-align: left; width: 440px; margin: 10px auto; font-size: 16.5px; line-height: 1.65; color: #4a3421; }
+
+.scene-card.dusk-card { background: linear-gradient(180deg, #2e3358, #4a3a5c); border-color: #2b2118; }
+.scene-card.dusk-card .card-name { color: #ffe8c8; }
+.scene-card.dusk-card .card-meta { color: #d9c4a8; }
