@@ -11,11 +11,11 @@ export function createGame() {
 }
 
 function loadBest() {
-  try { return JSON.parse(localStorage.getItem('twin-postcards-best') || '{}'); }
+  try { return JSON.parse(localStorage.getItem('second-look-best') || '{}'); }
   catch { return {}; }
 }
 export function saveBest(game) {
-  try { localStorage.setItem('twin-postcards-best', JSON.stringify(game.best)); } catch { /* private mode */ }
+  try { localStorage.setItem('second-look-best', JSON.stringify(game.best)); } catch { /* private mode */ }
 }
 
 export function startScene(game, index, keepScore = true) {
