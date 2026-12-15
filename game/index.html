@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — 12 Scenes, 5–9 Differences Each, 3 Hints, 75–120s Timer, Combo Scoring, Wrong-Click −5s</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-title">✉ Twin Postcards</div>
+      <div class="brand-sub" id="sceneLabel">Scene 5/12 · Market Street</div>
+    </div>
+    <div class="stat found-stat"><span class="stat-label">FOUND</span><span class="stat-value" id="foundVal">0/7</span></div>
+    <div class="remaining-pill" id="remainingPill">7 LEFT</div>
+    <div class="timer-wrap">
+      <div class="timer-top"><span class="stat-label">TIME</span><span class="timer-num" id="timerNum">1:30</span></div>
+      <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+    </div>
+    <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="scoreVal">0</span></div>
+    <div class="stat combo-stat"><span class="stat-label">COMBO</span><span class="stat-value" id="comboVal">×1</span></div>
+    <div class="stat"><span class="stat-label">HINTS</span><span class="stat-value" id="hintVal">💡💡💡</span></div>
+  </header>
+
+  <main id="panels">
+    <figure class="panel-wrap" id="wrapLeft">
+      <figcaption class="panel-label label-original">ORIGINAL</figcaption>
+      <canvas id="panelLeft" width="600" height="500"></canvas>
+    </figure>
+    <figure class="panel-wrap" id="wrapRight">
+      <figcaption class="panel-label label-diff">SPOT THE DIFFERENCE</figcaption>
+      <canvas id="panelRight" width="600" height="500"></canvas>
+    </figure>
+  </main>
+
+  <footer id="controls">
+    <div id="pips" aria-label="Progress"></div>
+    <div class="buttons">
+      <button id="btnHint" type="button">💡 Hint <kbd>H</kbd></button>
+      <button id="btnPause" type="button">⏸ Pause <kbd>P</kbd></button>
+      <button id="btnRestart" type="button">↻ Restart <kbd>R</kbd></button>
+      <button id="btnSound" type="button">🔊 Sound <kbd>M</kbd></button>
+      <button id="btnHelp" type="button">? Help</button>
+      <button id="btnMenu" type="button">☰ Scenes</button>
+    </div>
+    <div class="how-strip">Click either postcard to mark a difference · wrong click −5s · arrows + Enter also play</div>
+  </footer>
+
+  <section id="menu" class="overlay hidden">
+    <div class="menu-card">
+      <h1>✉ Twin Postcards</h1>
+      <p class="menu-spec">12 Scenes · 5–9 Differences Each · 3 Hints · 75–120s Timer · Combo Scoring · Wrong-Click −5s</p>
+      <p class="menu-how">Two postcards, almost twins. Click either picture where they differ —
+        a colour, a missing cat, a flipped boat. Chain finds for combo points, spend a hint when stuck.</p>
+      <div id="sceneGrid"></div>
+      <div class="menu-foot"><span id="menuScore">Total score 0</span><span>Keys: arrows/WASD + Enter · H hint · P pause · M mute</span></div>
+    </div>
+  </section>
+
+  <section id="overlay" class="overlay hidden">
+    <div class="overlay-card" id="overlayCard"></div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
