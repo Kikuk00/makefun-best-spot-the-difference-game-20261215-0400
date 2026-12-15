@@ -1,4 +1,4 @@
-// Twin Postcards — entry packager. Copies game/ and screenshots/ beside this file into the
+// Second Look — entry packager. Copies game/ and screenshots/ beside this file into the
 // output directory and writes dossier.json there. Node standard library only, deterministic,
 // writes only under the output directory.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -24,4 +24,4 @@ const dossier = buildDossier(out, {
   game_path_max_bytes: 1000,
 });
 writeFileSync(join(out, 'dossier.json'), dossier);
-console.log(`Twin Postcards: dossier.json written (${dossier.length} bytes) to ${out}`);
+console.log(`Second Look: dossier.json written (${dossier.length} bytes) to ${out}`);
