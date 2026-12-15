@@ -1,5 +1,5 @@
 // main.js — wires HUD, menu, overlays, animation loop and screenshot modes together.
-import { SCENES, sceneTime, sceneStars, diffLabel } from './scenes.js';
+import { SCENES, TOTAL_DIFFS, sceneTime, sceneStars, diffLabel } from './scenes.js';
 import { drawPanel, drawThumbnail } from './renderer.js';
 import { createGame, startScene, markAt, remaining, useHint, tickClock, formatTime } from './state.js';
 import { SoundBank } from './audio.js';
@@ -27,7 +27,7 @@ function burst(x, y, panel) {
 
 function updateHud() {
   const scene = SCENES[game.sceneIndex];
-  $('sceneLabel').textContent = `Scene ${game.sceneIndex + 1}/12 · ${scene.name}`;
+  $('sceneLabel').textContent = `Scene ${game.sceneIndex + 1}/24 · ${scene.dusk ? '🌆 ' : ''}${scene.name}`;
   $('foundVal').textContent = `${game.found.size}/${game.diffs.length}`;
   const left = remaining(game);
   const pill = $('remainingPill');
@@ -99,8 +99,10 @@ function showHelp() {
   showOverlay(`
     <h2>How to Play</h2>
     <div class="help-list">
-      🔍 The right postcard hides <b>5–9 differences</b>: missing, extra, recoloured, moved,
-      resized, flipped or re-patterned things.<br>
+      🔍 Every postcard hides <b>15 differences</b> (24 postcards, ${TOTAL_DIFFS} in all):
+      missing, extra, recoloured, moved, resized, flipped or re-patterned things.<br>
+      🌆 Scenes 13–24 are the same postcards <b>returning at dusk</b> — windows lit,
+      lamps glowing, objects rearranged and a fresh set of 15 changes.<br>
       👆 Click <b>either</b> picture to mark one. Chained finds grow your combo (+50 each step).<br>
       ❌ A wrong click costs <b>5 seconds</b> and resets the combo.<br>
       💡 <b>3 hints</b> per scene (−75 pts) ring the neighbourhood of a hidden difference.<br>
@@ -130,17 +132,17 @@ function buildMenu() {
   SCENES.forEach((scene, i) => {
     const best = game.best[i] || { stars: 0 };
     const card = document.createElement('button');
-    card.type = 'button'; card.className = 'scene-card';
-    card.innerHTML = `<canvas width="300" height="130"></canvas>
+    card.type = 'button'; card.className = scene.dusk ? 'scene-card dusk-card' : 'scene-card';
+    card.innerHTML = `<canvas width="300" height="150"></canvas>
       <span class="card-name">${i + 1}. ${scene.name}</span>
       <span class="card-meta"><span>${'★'.repeat(sceneStars(i))} · ${scene.diffs.length} diffs · ${sceneTime(i)}s</span>
       <span class="card-stars">${'★'.repeat(best.stars)}${'☆'.repeat(3 - best.stars)}</span></span>`;
     card.onclick = () => { sound.ensure(); sound.click(); beginScene(i); };
     grid.appendChild(card);
-    drawThumbnail(card.querySelector('canvas').getContext('2d'), scene, 300, 130);
+    drawThumbnail(card.querySelector('canvas').getContext('2d'), scene, 300, 150);
   });
   const totalStars = SCENES.reduce((sum, _s, i) => sum + (game.best[i]?.stars || 0), 0);
-  $('menuScore').textContent = `Total score ${game.score.toLocaleString('en-US')} · ${totalStars}/36 stars`;
+  $('menuScore').textContent = `Total score ${game.score.toLocaleString('en-US')} · ${totalStars}/72 stars · ${TOTAL_DIFFS} differences`;
 }
 function openMenu() {
   game.phase = 'menu'; hideOverlay(); buildMenu();
@@ -215,22 +217,27 @@ $('btnMenu').onclick = () => openMenu();
 
 // Deterministic screenshot setups, marked through the real marking path.
 function setupShot(name) {
-  const markFirst = (n) => {
-    for (let i = 0; i < n; i++) {
-      const d = game.diffs[i];
-      markAt(game, d.type === 'move' ? d.ax : d.cx, d.type === 'move' ? d.ay : d.cy);
-    }
+  const markDiff = (d) => markAt(game, d.type === 'move' ? d.ax : d.cx, d.type === 'move' ? d.ay : d.cy);
+  // Mark n differences spread across the panel so the rings read clearly.
+  const markSpread = (n) => {
+    const sorted = [...game.diffs].sort((a, b) => a.cx - b.cx);
+    for (let k = 0; k < n; k++) markDiff(sorted[Math.floor(k * sorted.length / n)]);
   };
   if (name === 'cover') {
-    beginScene(4); markFirst(3); game.timeLeft = 47; game.phase = 'playing';
-  } else if (name === 'reef') {
-    beginScene(9); markFirst(4); game.timeLeft = 38; game.phase = 'playing';
+    beginScene(4); markSpread(6); game.timeLeft = 118; game.phase = 'playing';
+  } else if (name === 'dusk') {
+    beginScene(12); markSpread(5); game.timeLeft = 132; game.phase = 'playing';
   } else if (name === 'complete') {
-    beginScene(0); markFirst(game.diffs.length - 1); game.timeLeft = 64;
-    markAt(game, game.diffs[game.diffs.length - 1].cx, game.diffs[game.diffs.length - 1].cy);
+    beginScene(16);
+    for (const d of game.diffs.slice(0, -1)) markDiff(d);
+    game.timeLeft = 74;
+    markDiff(game.diffs[game.diffs.length - 1]);
     game.phase = 'complete'; showComplete();
   } else if (name === 'menu') {
-    beginScene(4); markFirst(2); openMenu();
+    game.best = { 0: { stars: 3, score: 3200 }, 1: { stars: 3, score: 3100 },
+      2: { stars: 2, score: 2600 }, 3: { stars: 3, score: 3300 }, 4: { stars: 2, score: 2400 },
+      12: { stars: 2, score: 2500 } };
+    beginScene(4); game.score = 12450; openMenu();
   }
   view.particles = []; view.floaters = [];
   updateHud();
@@ -261,7 +268,7 @@ function frame(now) {
 
 const startParam = Number(params.get('scene'));
 if (shot) setupShot(shot);
-else if (Number.isInteger(startParam) && startParam >= 1 && startParam <= 12) beginScene(startParam - 1);
+else if (Number.isInteger(startParam) && startParam >= 1 && startParam <= SCENES.length) beginScene(startParam - 1);
 else { beginScene(4); openMenu(); }
 updateHud();
 requestAnimationFrame(frame);
