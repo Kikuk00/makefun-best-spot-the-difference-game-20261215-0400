@@ -2,7 +2,7 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Kikuk00/makefun-best-spot-the-difference-game-20261215-0400/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Kikuk00/makefun-best-spot-the-difference-game-20261215-0400/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-# SECOND LOOK: solve each postcard by day, then it returns at dusk — windows lit, lamps glowing, and a fresh set of changes hiding in the twilight. 24 postcards, 360 differences, 7 kinds of change, 3 hints a scene
+# SECOND LOOK: solve each postcard by day, then it returns at dusk — windows lit, lamps glowing, fresh changes in the twilight. 24 postcards, 360 differences, 7 kinds of change, 3 hints a scene
 
 Twelve postcards arrive from the same trip — a harbour at dawn, a market street, a coral
 reef, a lighthouse cove. Solve each one by day, and it comes back at dusk: the same
