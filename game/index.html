@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin Postcards — 12 Scenes, 5–9 Differences Each, 3 Hints, 75–120s Timer, Combo Scoring, Wrong-Click −5s</title>
+<title>SECOND LOOK: solve each postcard by day, then it returns at dusk — windows lit, lamps glowing, and a fresh set of changes hiding in the twilight. 24 postcards, 360 differences, 7 kinds of change, 3 hints a scene</title>
+<link rel="icon" href="data:image/svg+xml,<svg viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✉</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="app">
   <header id="hud">
     <div class="brand">
-      <div class="brand-title">✉ Twin Postcards</div>
-      <div class="brand-sub" id="sceneLabel">Scene 5/12 · Market Street</div>
+      <div class="brand-title">✉ Second Look</div>
+      <div class="brand-sub" id="sceneLabel">Scene 5/24 · Market Street</div>
     </div>
-    <div class="stat found-stat"><span class="stat-label">FOUND</span><span class="stat-value" id="foundVal">0/7</span></div>
-    <div class="remaining-pill" id="remainingPill">7 LEFT</div>
+    <div class="stat found-stat"><span class="stat-label">FOUND</span><span class="stat-value" id="foundVal">0/15</span></div>
+    <div class="remaining-pill" id="remainingPill">15 LEFT</div>
     <div class="timer-wrap">
-      <div class="timer-top"><span class="stat-label">TIME</span><span class="timer-num" id="timerNum">1:30</span></div>
+      <div class="timer-top"><span class="stat-label">TIME</span><span class="timer-num" id="timerNum">3:10</span></div>
       <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
     </div>
     <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="scoreVal">0</span></div>
@@ -45,15 +46,15 @@
       <button id="btnHelp" type="button">? Help</button>
       <button id="btnMenu" type="button">☰ Scenes</button>
     </div>
-    <div class="how-strip">Click either postcard to mark a difference · wrong click −5s · arrows + Enter also play</div>
+    <div class="how-strip">15 differences a postcard · wrong click −5s · arrows + Enter also play</div>
   </footer>
 
   <section id="menu" class="overlay hidden">
     <div class="menu-card">
-      <h1>✉ Twin Postcards</h1>
-      <p class="menu-spec">12 Scenes · 5–9 Differences Each · 3 Hints · 75–120s Timer · Combo Scoring · Wrong-Click −5s</p>
-      <p class="menu-how">Two postcards, almost twins. Click either picture where they differ —
-        a colour, a missing cat, a flipped boat. Chain finds for combo points, spend a hint when stuck.</p>
+      <h1>✉ Second Look</h1>
+      <p class="menu-spec">24 Postcards · 360 Differences · 7 Kinds of Change · 3 Hints a Scene · 150–210s Timer</p>
+      <p class="menu-how">Solve each postcard by day — then it returns at dusk, windows lit and
+        lamps glowing, hiding a fresh set of 15 changes. Click either picture where they differ.</p>
       <div id="sceneGrid"></div>
       <div class="menu-foot"><span id="menuScore">Total score 0</span><span>Keys: arrows/WASD + Enter · H hint · P pause · M mute</span></div>
     </div>
