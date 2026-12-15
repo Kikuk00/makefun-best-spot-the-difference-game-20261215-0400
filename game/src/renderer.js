@@ -38,8 +38,8 @@ function drawSky(c, scene, rand, t) {
   g.addColorStop(0, scene.sky[0]); g.addColorStop(0.62, scene.sky[1]); g.addColorStop(1, scene.ground);
   c.fillStyle = g; c.fillRect(0, 0, PANEL_W, PANEL_H);
   const night = scene.biome === 'city';
-  if (night || scene.biome === 'cove') {
-    c.fillStyle = night ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.45)';
+  if (night || scene.dusk || scene.biome === 'cove') {
+    c.fillStyle = night ? 'rgba(255,255,255,0.9)' : scene.dusk ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.45)';
     for (let i = 0; i < 70; i++) {
       const x = rand() * PANEL_W, y = rand() * 230, r = 0.8 + rand() * 1.7;
       c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
@@ -47,7 +47,7 @@ function drawSky(c, scene, rand, t) {
   }
   const s = scene.sun;
   if (scene.biome === 'reef') {
-    c.fillStyle = 'rgba(255,246,190,0.20)';
+    c.fillStyle = scene.dusk ? 'rgba(255,246,190,0.08)' : 'rgba(255,246,190,0.20)';
     for (let i = 0; i < 5; i++) {
       const x = 60 + i * 120 + Math.sin(t / 2400 + i) * 8;
       c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 46, 0); c.lineTo(x + 110, PANEL_H); c.lineTo(x + 30, PANEL_H); c.closePath(); c.fill();
@@ -64,7 +64,7 @@ function drawSky(c, scene, rand, t) {
         c.beginPath(); c.arc(s.x + dx, s.y + dy, r, 0, Math.PI * 2); c.fill();
       }
     }
-    const cloudColor = night ? 'rgba(70,90,130,0.55)' : 'rgba(255,255,255,0.88)';
+    const cloudColor = night ? 'rgba(70,90,130,0.55)' : scene.dusk ? 'rgba(96,72,120,0.5)' : 'rgba(255,255,255,0.88)';
     for (let i = 0; i < 6; i++) {
       const x = 40 + rand() * 520, y = 36 + rand() * 120, sc = 0.65 + rand() * 0.8;
       paintCloud(c, x, y, sc, cloudColor);
@@ -243,6 +243,14 @@ export function drawPanel(c, scene, side, view) {
   drawScatter(c, scene, rand, view.t);
   const heroes = side === 'right' ? mutatedHeroes(scene) : scene.heroes;
   [...heroes].sort((a, b) => a.y - b.y).forEach((o) => paintObject(c, o));
+  if (scene.dusk) {
+    // Twilight wash over the whole postcard (both panels equally, markers drawn after).
+    const wash = c.createLinearGradient(0, 0, 0, PANEL_H);
+    wash.addColorStop(0, 'rgba(28,22,72,0.20)');
+    wash.addColorStop(0.55, 'rgba(80,40,80,0.08)');
+    wash.addColorStop(1, 'rgba(255,110,40,0.10)');
+    c.fillStyle = wash; c.fillRect(0, 0, PANEL_W, PANEL_H);
+  }
   // Foreground grass / sand fringe for depth.
   c.fillStyle = 'rgba(0,0,0,0.10)'; c.fillRect(0, PANEL_H - 12, PANEL_W, 12);
   const vg = c.createRadialGradient(300, 240, 260, 300, 250, 520);
